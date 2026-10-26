@@ -12,6 +12,9 @@ interface GatedContentFormProps {
   uid: string;
   heading?: KeyTextField;
   description?: KeyTextField;
+  // Sent to Act-On through Newfangled once the server accepts a submission.
+  formName?: KeyTextField;
+  actonFormId?: KeyTextField;
 }
 
 const FIELDS: {
@@ -59,15 +62,23 @@ const FIELDS: {
 ];
 
 // Gated download box for blog posts. Turned on per post in Prismic's
-// "Gated Content" tab; the form name, Act-On form ID and download link are
-// filled in there and stay on the server (see /api/gated-content).
+// "Gated Content" tab, where the form name, Act-On form ID and download link
+// are filled in. The download link stays on the server (/api/gated-content);
+// the lead reaches Act-On through Newfangled (see useGatedContent).
 export default function GatedContentForm({
   uid,
   heading,
   description,
+  formName,
+  actonFormId,
 }: GatedContentFormProps) {
-  const { state, updateField, setTurnstileToken, submitForm } =
-    useGatedContent(uid);
+  const { state, updateField, setTurnstileToken, submitForm } = useGatedContent(
+    uid,
+    {
+      formName: formName ?? "",
+      actonFormId: actonFormId ?? "",
+    },
+  );
   // Turnstile loads once someone starts filling the form in.
   const [engaged, setEngaged] = useState(false);
 
@@ -98,7 +109,15 @@ export default function GatedContentForm({
           )}
         </div>
       ) : (
-        <form onSubmit={handleSubmit} onFocus={() => setEngaged(true)}>
+        // data-no-track opts this form out of Newfangled's automatic form
+        // tracking, which reports a submission after a timeout even if our
+        // server rejected it, and again on every retry. The hook reports it
+        // to Newfangled itself, once, after the server accepts it.
+        <form
+          onSubmit={handleSubmit}
+          onFocus={() => setEngaged(true)}
+          data-no-track
+        >
           {FIELDS.map((field) => (
             <input
               key={field.name}
@@ -114,6 +133,16 @@ export default function GatedContentForm({
               disabled={state.isLoading}
             />
           ))}
+          {/* The two hidden fields from the client's brief. Nothing reads
+              them from the page (the hook passes the same values to
+              Newfangled); they're here so the form matches the spec when
+              someone inspects it. */}
+          {formName && (
+            <input type="hidden" name="form_name" value={formName} />
+          )}
+          {actonFormId && (
+            <input type="hidden" name="acton_form_id" value={actonFormId} />
+          )}
           {/* Honeypot: off-screen and skipped by keyboard and screen
               readers, so only bots fill it in. */}
           <input

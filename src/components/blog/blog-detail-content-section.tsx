@@ -55,6 +55,8 @@ export default async function BlogDetailContentSection({
             uid={blogPost.uid}
             heading={blogPost.data.gated_form_heading}
             description={blogPost.data.gated_form_description}
+            formName={blogPost.data.gated_form_name}
+            actonFormId={blogPost.data.gated_acton_form_id}
           />
         )}
       </div>

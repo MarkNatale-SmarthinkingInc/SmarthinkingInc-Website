@@ -1,5 +1,57 @@
 import { useState } from "react";
 
+// Newfangled's Insight Engine script, loaded in src/app/head.tsx with
+// ?acton-passthrough=true. postDataToIE records the conversion in Newfangled
+// and, because the fields include acton_form_id, also posts the lead to that
+// Act-On form from the visitor's browser (so Act-On links it to the visitor's
+// tracked history).
+declare global {
+  interface Window {
+    NF?: {
+      postDataToIE?: (
+        formName: string,
+        fields: Record<string, string>,
+        email?: string,
+      ) => void;
+    };
+  }
+}
+
+export interface GatedContentTracking {
+  formName: string;
+  actonFormId: string;
+}
+
+// Field names as they are on the Act-On form. Newfangled also matches common
+// variations, but sending the exact names keeps the mapping unambiguous.
+const reportToNewfangled = (
+  data: GatedContentFormData,
+  { formName, actonFormId }: GatedContentTracking,
+) => {
+  if (!actonFormId) {
+    console.error("Gated content form has no Act-On form ID; lead not sent");
+    return;
+  }
+  if (typeof window.NF?.postDataToIE !== "function") {
+    // Usually an ad or tracker blocker. The visitor still gets the download.
+    console.warn("Newfangled not loaded; lead not sent to Act-On");
+    return;
+  }
+  window.NF.postDataToIE(
+    formName,
+    {
+      "Email Address": data.email.trim(),
+      "First Name": data.firstName.trim(),
+      "Last Name": data.lastName.trim(),
+      Company: data.company.trim(),
+      "Job Title": data.jobTitle.trim(),
+      form_name: formName,
+      acton_form_id: actonFormId,
+    },
+    data.email.trim(),
+  );
+};
+
 export interface GatedContentFormData {
   email: string;
   firstName: string;
@@ -49,9 +101,12 @@ const initialState: GatedContentState = {
   attempt: 0,
 };
 
-// `uid` is the blog post's — the server looks up that post's form name,
-// Act-On form ID and download link, so none of them live in the browser.
-export function useGatedContent(uid: string): UseGatedContentReturn {
+// `uid` is the blog post's: the server checks the submission and returns that
+// post's download link. `tracking` says where the lead goes in Act-On.
+export function useGatedContent(
+  uid: string,
+  tracking: GatedContentTracking,
+): UseGatedContentReturn {
   const [state, setState] = useState<GatedContentState>(initialState);
 
   const updateField = (field: keyof GatedContentFormData, value: string) => {
@@ -127,6 +182,12 @@ export function useGatedContent(uid: string): UseGatedContentReturn {
 
       if (!response.ok) {
         throw new Error(data.error || "Failed to submit the form");
+      }
+
+      // Only a real acceptance carries the link; the honeypot's fake "ok"
+      // doesn't, so bots never reach Act-On.
+      if (data.downloadUrl) {
+        reportToNewfangled(state.formData, tracking);
       }
 
       setState((prev) => ({

@@ -3,29 +3,15 @@ import { asLink, isFilled } from "@prismicio/client";
 import { type NextRequest, NextResponse } from "next/server";
 
 // Gated downloads on blog posts. Each post that turns the form on in Prismic
-// carries its own form name, Act-On form ID and download link; this route reads
-// them from the post itself, so the browser never sees (or can change) the IDs,
-// and the download link is only handed out after a successful submission.
+// carries its own form name, Act-On form ID and download link. This route is
+// the gate: it runs the spam checks and validation, and only then hands out
+// the download link, which never appears in the page beforehand.
 //
-// Leads go straight to the Act-On form (a Form Composer form) through Act-On's
-// own submit endpoint. The older /acton/eform/… external-post URL does not
-// exist for these forms and answers 404. Act-On matches on the
-// field *names* below, so they must stay identical to the fields on the Act-On
-// form. If the team renames a field there, rename it here too.
-
-const ACTON_ACCOUNT_ID = "47231";
-// Smarthinking's Act-On tracking domain (same one the beacon in head.tsx uses).
-const ACTON_DOMAIN = "https://insights.smarthinkinginc.com";
-
-const ACTON_FIELDS = {
-  email: "Email Address",
-  firstName: "First Name",
-  lastName: "Last Name",
-  company: "Company",
-  jobTitle: "Job Title",
-  formName: "form_name",
-  actonFormId: "acton_form_id",
-} as const;
+// It does NOT talk to Act-On. Once this route says yes, the browser reports
+// the lead through Newfangled's Insight Engine script, whose Act-On
+// passthrough forwards it to the Act-On form named by acton_form_id (see
+// use-gated-content.hook.ts). That is the setup the client's Act-On form was
+// built for.
 
 const MAX_LENGTH = 200;
 
@@ -74,8 +60,7 @@ export async function POST(request: NextRequest) {
     return NextResponse.json({ error: "Invalid request" }, { status: 400 });
   }
 
-  // Look the post up first: everything Act-On needs besides the visitor's
-  // own details comes from Prismic.
+  // Look the post up first: the download link only exists in Prismic.
   const uid = clean(payload.uid, MAX_LENGTH);
   const blogPost = uid
     ? await createClient()
@@ -133,61 +118,7 @@ export async function POST(request: NextRequest) {
     );
   }
 
-  const actonFormId = data.gated_acton_form_id.trim();
-  const submission = new FormData();
-  submission.set(ACTON_FIELDS.email, email);
-  submission.set(ACTON_FIELDS.firstName, firstName);
-  submission.set(ACTON_FIELDS.lastName, lastName);
-  submission.set(ACTON_FIELDS.company, company);
-  submission.set(ACTON_FIELDS.jobTitle, jobTitle);
-  submission.set(ACTON_FIELDS.formName, data.gated_form_name?.trim() ?? "");
-  submission.set(ACTON_FIELDS.actonFormId, actonFormId);
-
-  // Act-On's routing fields, the same ones its own form-capture script
-  // (/acton/js/formcap.js) adds. The form ID is a Form Composer ID, and those
-  // forms always deploy as "d-0001".
-  const pageUrl = request.headers.get("referer") ?? "";
-  submission.set("ao_a", ACTON_ACCOUNT_ID);
-  submission.set("ao_f", actonFormId);
-  submission.set("ao_d", `${actonFormId}:d-0001`);
-  submission.set("ao_p", "0");
-  submission.set("ao_form_neg_cap", "");
-  submission.set("ao_refurl", pageUrl);
-  submission.set("ao_target", pageUrl);
-
-  // Pass the Act-On beacon cookie along so the submission is tied to the
-  // visitor's existing page-view history instead of starting a new record.
-  const headers: HeadersInit = {};
-  const beacon = request.cookies.get(`wp${ACTON_ACCOUNT_ID}`);
-  if (beacon) headers.Cookie = `${beacon.name}=${beacon.value}`;
-
-  try {
-    const res = await fetch(`${ACTON_DOMAIN}/acton/forms/userSubmit.jsp`, {
-      method: "POST",
-      headers,
-      body: submission,
-      redirect: "manual",
-    });
-
-    // Act-On answers a good post with a 200 page or a redirect to the
-    // form's thank-you URL; anything 4xx/5xx means it was rejected.
-    if (res.status >= 400) {
-      console.error(
-        "Act-On submission failed:",
-        res.status,
-        (await res.text()).slice(0, 500),
-      );
-      throw new Error("Act-On rejected the submission");
-    }
-
-    return NextResponse.json({ success: true, downloadUrl }, { status: 200 });
-  } catch (error) {
-    console.error("Gated content submission error:", error);
-    return NextResponse.json(
-      { error: "Failed to submit the form. Please try again." },
-      { status: 500 },
-    );
-  }
+  return NextResponse.json({ success: true, downloadUrl }, { status: 200 });
 }
 
 // Handle unsupported methods
