@@ -6,6 +6,8 @@ export const components = {
   image_block: dynamic(() => import("./ImageBlock")),
   quote_block: dynamic(() => import("./QuoteBlock")),
   rich_text_block: dynamic(() => import("./RichTextBlock")),
+  video_autoplay_block: dynamic(() => import("./VideoAutoplayBlock")),
+  video_player_block: dynamic(() => import("./VideoPlayerBlock")),
   work_detail_category_block: dynamic(
     () => import("./WorkDetailCategoryBlock"),
   ),

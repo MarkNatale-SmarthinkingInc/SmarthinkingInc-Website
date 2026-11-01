@@ -1,0 +1,58 @@
+[
+	{
+		"__TYPE__": "SharedSliceContent",
+		"variation": "default",
+		"primary": {
+			"video": {
+				"__TYPE__": "EmbedContent",
+				"embed_url": "https://player.vimeo.com/video/98672019?badge=0&amp;autopause=0&amp;player_id=0&amp;app_id=58479&amp;autoplay=1&amp;muted=1&amp;loop=1",
+				"type": "video",
+				"version": "1.0",
+				"title": "Shore Lodge Cove",
+				"author_name": "Mark Natale",
+				"author_url": "https://vimeo.com/user4976909",
+				"provider_name": "Vimeo",
+				"provider_url": "https://vimeo.com/",
+				"thumbnail_url": "https://i.vimeocdn.com/video/488979926-6152940f95a66b98d3198a98f838595421fa5565f45cda57bba8c0cb8080a0c9-d_640?region=us",
+				"thumbnail_width": 640,
+				"thumbnail_height": 360,
+				"html": "<iframe src=\"https://player.vimeo.com/video/98672019?app_id=122963\" width=\"640\" height=\"360\" frameborder=\"0\" allow=\"autoplay; fullscreen; picture-in-picture; clipboard-write; encrypted-media; web-share\" referrerpolicy=\"strict-origin-when-cross-origin\" title=\"Shore Lodge Cove\"></iframe>",
+				"is_plus": "0",
+				"account_type": "pro",
+				"width": 640,
+				"height": 360,
+				"duration": 31,
+				"description": "",
+				"thumbnail_url_with_play_button": "https://i.vimeocdn.com/filter/overlay?src0=https%3A%2F%2Fi.vimeocdn.com%2Fvideo%2F488979926-6152940f95a66b98d3198a98f838595421fa5565f45cda57bba8c0cb8080a0c9-d_640%3Fregion%3Dus&src1=http%3A%2F%2Ff.vimeocdn.com%2Fp%2Fimages%2Fcrawler_play.png",
+				"upload_date": "2014-06-19 15:39:07",
+				"video_id": 98672019,
+				"uri": "/videos/98672019",
+				"all": {
+					"embed_url": "https://player.vimeo.com/video/98672019?badge=0&amp;autopause=0&amp;player_id=0&amp;app_id=58479&amp;autoplay=1&amp;muted=1&amp;loop=1",
+					"type": "video",
+					"version": "1.0",
+					"title": "Shore Lodge Cove",
+					"author_name": "Mark Natale",
+					"author_url": "https://vimeo.com/user4976909",
+					"provider_name": "Vimeo",
+					"provider_url": "https://vimeo.com/",
+					"thumbnail_url": "https://i.vimeocdn.com/video/488979926-6152940f95a66b98d3198a98f838595421fa5565f45cda57bba8c0cb8080a0c9-d_640?region=us",
+					"thumbnail_width": 640,
+					"thumbnail_height": 360,
+					"html": "<iframe src=\"https://player.vimeo.com/video/98672019?app_id=122963\" width=\"640\" height=\"360\" frameborder=\"0\" allow=\"autoplay; fullscreen; picture-in-picture; clipboard-write; encrypted-media; web-share\" referrerpolicy=\"strict-origin-when-cross-origin\" title=\"Shore Lodge Cove\"></iframe>",
+					"is_plus": "0",
+					"account_type": "pro",
+					"width": 640,
+					"height": 360,
+					"duration": 31,
+					"description": "",
+					"thumbnail_url_with_play_button": "https://i.vimeocdn.com/filter/overlay?src0=https%3A%2F%2Fi.vimeocdn.com%2Fvideo%2F488979926-6152940f95a66b98d3198a98f838595421fa5565f45cda57bba8c0cb8080a0c9-d_640%3Fregion%3Dus&src1=http%3A%2F%2Ff.vimeocdn.com%2Fp%2Fimages%2Fcrawler_play.png",
+					"upload_date": "2014-06-19 15:39:07",
+					"video_id": 98672019,
+					"uri": "/videos/98672019"
+				}
+			}
+		},
+		"items": []
+	}
+]

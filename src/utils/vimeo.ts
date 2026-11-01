@@ -71,16 +71,35 @@ function getPrivacyHash(embed: EmbedField): string | null {
 }
 
 /**
+ * Flags for a player the visitor starts themselves: Vimeo's own controls, no
+ * autoplay, and `dnt=1` so Vimeo sets no tracking cookies until it's played.
+ */
+const CLICK_TO_PLAY_PARAMS = [
+	"badge=0",
+	"title=0",
+	"byline=0",
+	"portrait=0",
+	"dnt=1",
+].join("&");
+
+/**
  * Build the player URL for a Prismic embed field, or return null when the
  * field is empty or holds something that isn't a Vimeo video — callers render
  * nothing in that case rather than an iframe pointed at a broken URL.
+ *
+ * Autoplay (the site default) gives the decorative silent loop; pass
+ * `autoplay: false` for a normal player with controls.
  */
-export function getVimeoEmbedUrl(embed: EmbedField): string | null {
+export function getVimeoEmbedUrl(
+	embed: EmbedField,
+	{ autoplay = true }: { autoplay?: boolean } = {},
+): string | null {
 	const videoId = getVideoId(embed);
 	if (!videoId) return null;
 
 	const hash = getPrivacyHash(embed);
-	const params = hash ? `h=${hash}&${PLAYER_PARAMS}` : PLAYER_PARAMS;
+	const flags = autoplay ? PLAYER_PARAMS : CLICK_TO_PLAY_PARAMS;
+	const params = hash ? `h=${hash}&${flags}` : flags;
 
 	return `https://player.vimeo.com/video/${videoId}?${params}`;
 }

@@ -1,0 +1,26 @@
+{
+  "id": "video_autoplay_block",
+  "type": "SharedSlice",
+  "name": "VideoAutoplayBlock",
+  "description": "Silent looping video that plays on its own. Paste a YouTube or Vimeo link.",
+  "variations": [
+    {
+      "id": "default",
+      "name": "Default",
+      "docURL": "...",
+      "version": "initial",
+      "description": "Default",
+      "imageUrl": "",
+      "primary": {
+        "video": {
+          "type": "Embed",
+          "config": {
+            "label": "Video (autoplay)",
+            "placeholder": "Paste a YouTube or Vimeo link"
+          }
+        }
+      },
+      "items": {}
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "id": "video_player_block",
+  "type": "SharedSlice",
+  "name": "VideoPlayerBlock",
+  "description": "Video with a play button and sound. Paste a YouTube or Vimeo link.",
+  "variations": [
+    {
+      "id": "default",
+      "name": "Default",
+      "docURL": "...",
+      "version": "initial",
+      "description": "Default",
+      "imageUrl": "",
+      "primary": {
+        "video": {
+          "type": "Embed",
+          "config": {
+            "label": "Video (click to play)",
+            "placeholder": "Paste a YouTube or Vimeo link"
+          }
+        }
+      },
+      "items": {}
+    }
+  ]
+}

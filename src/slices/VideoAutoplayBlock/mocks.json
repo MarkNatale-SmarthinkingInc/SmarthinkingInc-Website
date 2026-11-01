@@ -1,0 +1,58 @@
+[
+	{
+		"__TYPE__": "SharedSliceContent",
+		"variation": "default",
+		"primary": {
+			"video": {
+				"__TYPE__": "EmbedContent",
+				"embed_url": "https://vimeo.com/1133621688?share=copy&fl=sv&fe=ci",
+				"type": "video",
+				"version": "1.0",
+				"title": "Shore Lodge Guest Rooms-HD",
+				"author_name": "xichen",
+				"author_url": "https://vimeo.com/user248946923",
+				"provider_name": "Vimeo",
+				"provider_url": "https://vimeo.com/",
+				"thumbnail_url": "https://i.vimeocdn.com/video/2078276087-9ae9f260ab300c48b0d46fdbf65cf5396e296341e0c79c97016cc528e0074177-d_295x166?region=us",
+				"thumbnail_width": 295,
+				"thumbnail_height": 166,
+				"html": "<iframe src=\"https://player.vimeo.com/video/1133621688?app_id=122963\" width=\"426\" height=\"240\" frameborder=\"0\" allow=\"autoplay; fullscreen; picture-in-picture; clipboard-write; encrypted-media; web-share\" referrerpolicy=\"strict-origin-when-cross-origin\" title=\"Shore Lodge Guest Rooms-HD\"></iframe>",
+				"is_plus": "0",
+				"account_type": "free",
+				"width": 426,
+				"height": 240,
+				"duration": 85,
+				"description": "",
+				"thumbnail_url_with_play_button": "https://i.vimeocdn.com/filter/overlay?src0=https%3A%2F%2Fi.vimeocdn.com%2Fvideo%2F2078276087-9ae9f260ab300c48b0d46fdbf65cf5396e296341e0c79c97016cc528e0074177-d_295x166%3Fregion%3Dus&src1=http%3A%2F%2Ff.vimeocdn.com%2Fp%2Fimages%2Fcrawler_play.png",
+				"upload_date": "2025-11-04 15:56:54",
+				"video_id": 1133621688,
+				"uri": "/videos/1133621688",
+				"all": {
+					"embed_url": "https://vimeo.com/1133621688?share=copy&fl=sv&fe=ci",
+					"type": "video",
+					"version": "1.0",
+					"title": "Shore Lodge Guest Rooms-HD",
+					"author_name": "xichen",
+					"author_url": "https://vimeo.com/user248946923",
+					"provider_name": "Vimeo",
+					"provider_url": "https://vimeo.com/",
+					"thumbnail_url": "https://i.vimeocdn.com/video/2078276087-9ae9f260ab300c48b0d46fdbf65cf5396e296341e0c79c97016cc528e0074177-d_295x166?region=us",
+					"thumbnail_width": 295,
+					"thumbnail_height": 166,
+					"html": "<iframe src=\"https://player.vimeo.com/video/1133621688?app_id=122963\" width=\"426\" height=\"240\" frameborder=\"0\" allow=\"autoplay; fullscreen; picture-in-picture; clipboard-write; encrypted-media; web-share\" referrerpolicy=\"strict-origin-when-cross-origin\" title=\"Shore Lodge Guest Rooms-HD\"></iframe>",
+					"is_plus": "0",
+					"account_type": "free",
+					"width": 426,
+					"height": 240,
+					"duration": 85,
+					"description": "",
+					"thumbnail_url_with_play_button": "https://i.vimeocdn.com/filter/overlay?src0=https%3A%2F%2Fi.vimeocdn.com%2Fvideo%2F2078276087-9ae9f260ab300c48b0d46fdbf65cf5396e296341e0c79c97016cc528e0074177-d_295x166%3Fregion%3Dus&src1=http%3A%2F%2Ff.vimeocdn.com%2Fp%2Fimages%2Fcrawler_play.png",
+					"upload_date": "2025-11-04 15:56:54",
+					"video_id": 1133621688,
+					"uri": "/videos/1133621688"
+				}
+			}
+		},
+		"items": []
+	}
+]

@@ -3605,6 +3605,21 @@
   margin-top: var(--flow);
 }
 
+/* Video slices fill the column at the video's own ratio (`--video-ratio`,
+   width ÷ height, set inline from the oEmbed size). A vertical video at full
+   column width would run several screens tall, so the width also gives way
+   once the height would pass 80% of the viewport — landscape videos only hit
+   that cap on very short screens, vertical ones centre at a watchable size. */
+.blog-detail #blog-content .video-block iframe {
+  display: block;
+  width: min(100%, calc(80svh * var(--video-ratio, 1.7778)));
+  height: auto;
+  aspect-ratio: var(--video-ratio, 16 / 9);
+  margin-inline: auto;
+  border: 0;
+  background-color: rgba(0, 0, 0, 0.2);
+}
+
 /* Author-written links have to read as links inside a wall of body copy:
    underlined in flow, and hovering to the same orange the footer uses. The
    colour transition comes from the base `a` rule, so it matches the footer's

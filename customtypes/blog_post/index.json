@@ -96,6 +96,12 @@
             },
             "rich_text_block": {
               "type": "SharedSlice"
+            },
+            "video_autoplay_block": {
+              "type": "SharedSlice"
+            },
+            "video_player_block": {
+              "type": "SharedSlice"
             }
           }
         }

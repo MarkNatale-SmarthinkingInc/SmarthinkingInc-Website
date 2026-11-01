@@ -569,7 +569,9 @@ export type BlogDocument<Lang extends string = string> =
 type BlogPostDocumentDataSlicesSlice =
   | QuoteBlockSlice
   | ImageBlockSlice
-  | RichTextBlockSlice;
+  | RichTextBlockSlice
+  | VideoAutoplayBlockSlice
+  | VideoPlayerBlockSlice;
 
 /**
  * Content for Blog Post documents
@@ -3287,6 +3289,96 @@ export type RichTextBlockSlice = prismic.SharedSlice<
 >;
 
 /**
+ * Primary content in *VideoAutoplayBlock → Default → Primary*
+ */
+export interface VideoAutoplayBlockSliceDefaultPrimary {
+  /**
+   * Video (autoplay) field in *VideoAutoplayBlock → Default → Primary*
+   *
+   * - **Field Type**: Embed
+   * - **Placeholder**: Paste a YouTube or Vimeo link
+   * - **API ID Path**: video_autoplay_block.default.primary.video
+   * - **Documentation**: https://prismic.io/docs/fields/embed
+   */
+  video: prismic.EmbedField;
+}
+
+/**
+ * Default variation for VideoAutoplayBlock Slice
+ *
+ * - **API ID**: `default`
+ * - **Description**: Default
+ * - **Documentation**: https://prismic.io/docs/slices
+ */
+export type VideoAutoplayBlockSliceDefault = prismic.SharedSliceVariation<
+  "default",
+  Simplify<VideoAutoplayBlockSliceDefaultPrimary>,
+  never
+>;
+
+/**
+ * Slice variation for *VideoAutoplayBlock*
+ */
+type VideoAutoplayBlockSliceVariation = VideoAutoplayBlockSliceDefault;
+
+/**
+ * VideoAutoplayBlock Shared Slice
+ *
+ * - **API ID**: `video_autoplay_block`
+ * - **Description**: VideoAutoplayBlock
+ * - **Documentation**: https://prismic.io/docs/slices
+ */
+export type VideoAutoplayBlockSlice = prismic.SharedSlice<
+  "video_autoplay_block",
+  VideoAutoplayBlockSliceVariation
+>;
+
+/**
+ * Primary content in *VideoPlayerBlock → Default → Primary*
+ */
+export interface VideoPlayerBlockSliceDefaultPrimary {
+  /**
+   * Video (click to play) field in *VideoPlayerBlock → Default → Primary*
+   *
+   * - **Field Type**: Embed
+   * - **Placeholder**: Paste a YouTube or Vimeo link
+   * - **API ID Path**: video_player_block.default.primary.video
+   * - **Documentation**: https://prismic.io/docs/fields/embed
+   */
+  video: prismic.EmbedField;
+}
+
+/**
+ * Default variation for VideoPlayerBlock Slice
+ *
+ * - **API ID**: `default`
+ * - **Description**: Default
+ * - **Documentation**: https://prismic.io/docs/slices
+ */
+export type VideoPlayerBlockSliceDefault = prismic.SharedSliceVariation<
+  "default",
+  Simplify<VideoPlayerBlockSliceDefaultPrimary>,
+  never
+>;
+
+/**
+ * Slice variation for *VideoPlayerBlock*
+ */
+type VideoPlayerBlockSliceVariation = VideoPlayerBlockSliceDefault;
+
+/**
+ * VideoPlayerBlock Shared Slice
+ *
+ * - **API ID**: `video_player_block`
+ * - **Description**: VideoPlayerBlock
+ * - **Documentation**: https://prismic.io/docs/slices
+ */
+export type VideoPlayerBlockSlice = prismic.SharedSlice<
+  "video_player_block",
+  VideoPlayerBlockSliceVariation
+>;
+
+/**
  * Primary content in *WorkDetailCategoryBlock → Default → Primary*
  */
 export interface WorkDetailCategoryBlockSliceDefaultPrimary {
@@ -3894,6 +3986,14 @@ declare module "@prismicio/client" {
       RichTextBlockSliceDefaultPrimary,
       RichTextBlockSliceVariation,
       RichTextBlockSliceDefault,
+      VideoAutoplayBlockSlice,
+      VideoAutoplayBlockSliceDefaultPrimary,
+      VideoAutoplayBlockSliceVariation,
+      VideoAutoplayBlockSliceDefault,
+      VideoPlayerBlockSlice,
+      VideoPlayerBlockSliceDefaultPrimary,
+      VideoPlayerBlockSliceVariation,
+      VideoPlayerBlockSliceDefault,
       WorkDetailCategoryBlockSlice,
       WorkDetailCategoryBlockSliceDefaultPrimary,
       WorkDetailCategoryBlockSliceVariation,
