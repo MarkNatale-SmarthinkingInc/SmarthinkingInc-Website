@@ -19,7 +19,7 @@ import "@/css/components/cta.css";
 import "@/css/pages/service-subpage.css";
 
 export const metadata: Metadata = {
-  title: "Brand Activation | Smarthinking Inc.",
+  title: "Brand Activation",
   description:
     "Bring your collective brand expressions to life — a symphonic approach that applies to every interaction, ensuring a compelling and consistent brand narrative globally.",
 };

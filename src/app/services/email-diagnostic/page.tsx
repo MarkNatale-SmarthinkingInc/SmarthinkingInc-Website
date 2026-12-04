@@ -15,7 +15,7 @@ import "@/css/components/cta.css";
 import "@/css/pages/email-diagnostic.css";
 
 export const metadata: Metadata = {
-  title: "The Email Diagnostic | Smarthinking Inc.",
+  title: "The Email Diagnostic",
   description:
     "A proper email initiative should return 20 to 60 times its cost for remarkable properties. The Diagnostic audits your email program and shows where your ROI is leaking.",
 };

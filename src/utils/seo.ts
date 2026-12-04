@@ -8,7 +8,7 @@ import { createClient } from "@/prismicio";
  * fallbacks keep a local checkout without an .env.local from throwing
  * "Invalid URL" on every page, which `new URL("")` otherwise does.
  */
-function getMetadataBase(): URL {
+export function getMetadataBase(): URL {
   const siteUrl = process.env.NEXT_PUBLIC_SITE_URL?.trim();
   if (siteUrl) {
     return new URL(siteUrl);
@@ -31,10 +31,19 @@ export async function generateMeta(uid?: string): Promise<Metadata> {
   const settings = await client.getSingle("settings");
   return {
     metadataBase: getMetadataBase(),
-    title: `${settings.data.meta_name} - ${page?.data.meta_title || settings.data.meta_title}`,
+    // Titles never carry the brand name ("| Smarthinking", "Smarthinking Inc. -"):
+    // Google shows the site name separately, from siteName and the WebSite
+    // JSON-LD in the root layout. Without a meta title, a page falls back to
+    // its own plain-text title (blog posts) before the site-wide default, so
+    // unfilled pages don't all share one <title>.
+    title:
+      page?.data.meta_title ||
+      (typeof page?.data.title === "string" && page.data.title) ||
+      settings.data.meta_title,
     description: page?.data.meta_description || settings.data.meta_description,
     openGraph: {
       type: "website",
+      siteName: settings.data.meta_name || "Smarthinking Inc.",
       images: [
         {
           url: page?.data.meta_image.url || "",

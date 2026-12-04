@@ -7,6 +7,7 @@ import "@/css/styles-overrides.css";
 
 import Globals from "@/app/globals";
 import PageToPage from "@/app/pageToPage";
+import StructuredData from "@/components/global/structured-data";
 import { Header, Navigation, PageOverlay } from "@/components/layout";
 import { createClient, repositoryName } from "@/prismicio";
 import { generateMeta } from "@/utils/seo";
@@ -29,6 +30,7 @@ export default async function RootLayout({
     <html lang="en">
       <Head />
       <body className="loading" data-barba="wrapper">
+        <StructuredData />
         {/* Google Tag Manager - noscript fallback */}
         <noscript>
           <iframe

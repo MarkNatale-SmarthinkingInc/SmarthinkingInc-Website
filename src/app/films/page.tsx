@@ -9,7 +9,7 @@ import type { Metadata } from "next";
 import "@/css/pages/films.css";
 
 export const metadata: Metadata = {
-  title: "Featured Films | Smarthinking Inc.",
+  title: "Featured Films",
   description:
     "Films like these turn simple inquiries into motivated leads. Want yours to do the same? Book a discovery call.",
 };

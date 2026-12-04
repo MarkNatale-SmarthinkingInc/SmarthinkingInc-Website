@@ -17,7 +17,7 @@ import "@/css/components/cta.css";
 import "@/css/pages/service-subpage.css";
 
 export const metadata: Metadata = {
-  title: "Marketing Orchestration | Smarthinking Inc.",
+  title: "Marketing Orchestration",
   description:
     "Your brand is symphonic in nature, so all efforts need orchestration — playing in the right key, keeping tempo, and hitting the crescendos.",
 };

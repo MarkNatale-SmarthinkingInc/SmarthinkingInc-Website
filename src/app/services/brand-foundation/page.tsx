@@ -17,7 +17,7 @@ import "@/css/components/cta.css";
 import "@/css/pages/service-subpage.css";
 
 export const metadata: Metadata = {
-  title: "Brand Foundation | Smarthinking Inc.",
+  title: "Brand Foundation",
   description:
     "Where brands are born — the strategy, insights and definitive point of view that a remarkable brand is forged from.",
 };
