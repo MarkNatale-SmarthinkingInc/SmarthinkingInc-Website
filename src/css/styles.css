@@ -3151,8 +3151,10 @@
 .blog #podcast {
   position: relative;
   overflow: hidden;
-  /* PREVIEW: full-bleed, so it meets the piano's outermost strings at both ends */
-  border-bottom: 1px solid #1A1417;
+  /* PREVIEW: full-bleed, so it meets the piano's outermost strings at both ends.
+     Sits below the articles now (client asked for articles first), so the rule
+     moved from the bottom edge to the top. */
+  border-top: 1px solid #1A1417;
 }
 /* PREVIEW: black caption on a white band vanished when a black bar rose behind
    it. Small white plate hugging the text; the diamond icon is nudged by the
