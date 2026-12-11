@@ -3151,8 +3151,10 @@
 .blog #podcast {
   position: relative;
   overflow: hidden;
-  /* PREVIEW: full-bleed, so it meets the piano's outermost strings at both ends */
-  border-bottom: 1px solid #1A1417;
+  /* PREVIEW: full-bleed, so it meets the piano's outermost strings at both ends.
+     Sits below the articles now (client asked for articles first), so the rule
+     moved from the bottom edge to the top. */
+  border-top: 1px solid #1A1417;
 }
 /* PREVIEW: black caption on a white band vanished when a black bar rose behind
    it. Small white plate hugging the text; the diamond icon is nudged by the
@@ -3244,7 +3246,9 @@
   /* PREVIEW: this rule was inset by grid-margin, so it stopped ~30px short of
      the piano band's outer strings. Moved onto #podcast (full-bleed) instead. */
   /* border-top: 1px solid #1A1417; */
-  padding-top: 1.38888vw;
+  /* Raised from 1.38888vw now that the articles sit right under the hero
+     (the podcast band used to supply that gap). */
+  padding-top: 4.16664vw;
 }
 .blog #blog .blog-featured article {
   padding-bottom: 8.33328vw;
