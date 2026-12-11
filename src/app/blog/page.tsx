@@ -29,8 +29,8 @@ export default async function Home() {
     >
       <div id="smooth-content" className="blog" data-page="Blog">
         <BlogHeroSection data={data} />
-        <BlogSection data={data} />
         <PodcastSection data={data} />
+        <BlogSection data={data} />
         <FooterSection />
       </div>
     </main>
